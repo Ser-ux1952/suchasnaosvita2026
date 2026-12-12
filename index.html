@@ -1,80 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title id="pageTitle">Сучасна освіта 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<noscript><style>body{visibility:visible!important;}</style></noscript>
 <style>
   /* ============ TOKENS ============ */
   :root{
-    --bg:#EEECE2;
-    --surface:#FBFAF5;
-    --surface-2:#F2F0E6;
-    --ink:#1E2A38;
-    --ink-soft:#4B5768;
-    --ink-faint:#7C8698;
-    --line:#CFC9B6;
-    --line-strong:#B7AF97;
-    --accent:#1F5FA8;
-    --accent-ink:#0F3E75;
-    --accent-soft:#DCE7F4;
-    --gold:#A9781F;
-    --gold-soft:#F1E4C4;
-    --good:#2E7D4F;
-    --good-soft:#DFEEE2;
-    --warn:#B5701A;
-    --warn-soft:#F6E6CC;
+    --bg:#EEF0F4;
+    --surface:#FFFFFF;
+    --surface-2:#F3F4F9;
+    --ink:#181B29;
+    --ink-soft:#474C63;
+    --ink-faint:#7A7F97;
+    --line:#D7D9E6;
+    --line-strong:#B7BBD4;
+    --accent:#4B3FD1;
+    --accent-ink:#332793;
+    --accent-soft:#E4E1FA;
+    --teal:#0E7C86;
+    --teal-ink:#0A5D65;
+    --teal-soft:#DCEFF1;
+    --good:#227A54;
+    --good-soft:#DFF1E7;
+    --warn:#A9660F;
+    --warn-soft:#F5E7CE;
     --danger:#B23A3A;
     --danger-soft:#F5DEDE;
-    --shadow: 0 1px 2px rgba(30,42,56,.06), 0 8px 24px -12px rgba(30,42,56,.18);
+    --shadow: 0 1px 2px rgba(20,20,40,.06), 0 10px 26px -14px rgba(20,20,40,.22);
     --radius:10px;
     --font-display:'Fraunces', ui-serif, Georgia, serif;
-    --font-body:'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
-    --font-mono:'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --font-body:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#0E1826;
-      --surface:#152234;
-      --surface-2:#101B2A;
-      --ink:#E9E6DA;
-      --ink-soft:#B7C0CE;
-      --ink-faint:#7F8CA0;
-      --line:#2B3B52;
-      --line-strong:#3B4E69;
-      --accent:#7EAEE0;
-      --accent-ink:#BEDAF5;
-      --accent-soft:#1C324E;
-      --gold:#E0B255;
-      --gold-soft:#3A3016;
-      --good:#7ECB9B;
-      --good-soft:#173325;
-      --warn:#E5B15C;
-      --warn-soft:#3A2C11;
-      --danger:#E28787;
-      --danger-soft:#3A1E1E;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 28px -14px rgba(0,0,0,.6);
+      --bg:#0E1020; --surface:#171A33; --surface-2:#12142A;
+      --ink:#E7E7F2; --ink-soft:#B7B9D6; --ink-faint:#8388AC;
+      --line:#2B2F52; --line-strong:#3C4270;
+      --accent:#8B84F0; --accent-ink:#C9C5FA; --accent-soft:#231F55;
+      --teal:#4FC2CC; --teal-ink:#B9EDF1; --teal-soft:#0F3238;
+      --good:#7FD1A6; --good-soft:#123524;
+      --warn:#E7B45E; --warn-soft:#3A2C12;
+      --danger:#E28787; --danger-soft:#3A1E1E;
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 30px -16px rgba(0,0,0,.65);
     }
   }
   :root[data-theme="dark"]{
-    --bg:#0E1826;
-    --surface:#152234;
-    --surface-2:#101B2A;
-    --ink:#E9E6DA;
-    --ink-soft:#B7C0CE;
-    --ink-faint:#7F8CA0;
-    --line:#2B3B52;
-    --line-strong:#3B4E69;
-    --accent:#7EAEE0;
-    --accent-ink:#BEDAF5;
-    --accent-soft:#1C324E;
-    --gold:#E0B255;
-    --gold-soft:#3A3016;
-    --good:#7ECB9B;
-    --good-soft:#173325;
-    --warn:#E5B15C;
-    --warn-soft:#3A2C11;
-    --danger:#E28787;
-    --danger-soft:#3A1E1E;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 28px -14px rgba(0,0,0,.6);
+    --bg:#0E1020; --surface:#171A33; --surface-2:#12142A;
+    --ink:#E7E7F2; --ink-soft:#B7B9D6; --ink-faint:#8388AC;
+    --line:#2B2F52; --line-strong:#3C4270;
+    --accent:#8B84F0; --accent-ink:#C9C5FA; --accent-soft:#231F55;
+    --teal:#4FC2CC; --teal-ink:#B9EDF1; --teal-soft:#0F3238;
+    --good:#7FD1A6; --good-soft:#123524;
+    --warn:#E7B45E; --warn-soft:#3A2C12;
+    --danger:#E28787; --danger-soft:#3A1E1E;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 30px -16px rgba(0,0,0,.65);
   }
 
   *{box-sizing:border-box;}
@@ -83,7 +68,9 @@
     margin:0; background:var(--bg); color:var(--ink);
     font-family:var(--font-body); font-size:16px; line-height:1.55;
     -webkit-font-smoothing:antialiased;
+    visibility:hidden; /* revealed by JS once all i18n text is filled in — avoids a flash of empty/unlabeled content */
   }
+  body.ready{visibility:visible;}
   img{max-width:100%;}
   h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; margin:0 0 .4em; text-wrap:balance; color:var(--ink);}
   p{margin:0 0 1em;}
@@ -95,22 +82,20 @@
   :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
   [hidden]{display:none!important;}
 
-  /* background blueprint-grid texture on page ground */
+  /* faint node-field texture, evoking a neural-network graph */
   .grid-ground{
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size:32px 32px;
+    background-image:radial-gradient(var(--line-strong) 1.3px, transparent 1.3px);
+    background-size:26px 26px;
     background-position:center top;
-    opacity:.35;
+    opacity:.55;
     position:fixed; inset:0; z-index:0; pointer-events:none;
-    mask-image:linear-gradient(to bottom, black, transparent 700px);
+    mask-image:linear-gradient(to bottom, black, transparent 640px);
   }
 
   /* ============ HEADER / NAV ============ */
   header.site{
     position:sticky; top:0; z-index:50;
-    background:color-mix(in srgb, var(--surface) 92%, transparent);
+    background:color-mix(in srgb, var(--surface) 90%, transparent);
     backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);
   }
@@ -118,17 +103,6 @@
     display:flex; align-items:center; justify-content:space-between; gap:20px;
     padding:14px 24px; max-width:1080px; margin:0 auto;
   }
-  .brand{display:flex; align-items:center; gap:12px; margin-right:auto; text-decoration:none;}
-  .brand-mark{
-    width:40px; height:40px; border-radius:8px;
-    background:linear-gradient(155deg, var(--accent), var(--accent-ink));
-    color:#fff; display:flex; align-items:center; justify-content:center;
-    font-family:var(--font-mono); font-weight:600; font-size:12px; letter-spacing:.02em;
-    flex:none; box-shadow:var(--shadow);
-  }
-  .brand-text{line-height:1.2;}
-  .brand-text .t1{font-family:var(--font-display); font-weight:600; font-size:17px; color:var(--ink);}
-  .brand-text .t2{font-family:var(--font-display); font-weight:500; font-size:12px; letter-spacing:.02em; color:var(--ink-faint);}
   nav.tabs{display:flex; gap:2px; flex-wrap:wrap;}
   nav.tabs button{
     border:1px solid transparent; background:transparent; color:var(--ink-soft);
@@ -143,33 +117,24 @@
     width:36px; height:36px; border-radius:8px; cursor:pointer; flex:none;
     display:flex; align-items:center; justify-content:center; font-size:15px;
   }
-  .lang-toggle{
-    width:auto; padding:0 12px; font-family:var(--font-mono); font-weight:700;
-    font-size:12.5px; letter-spacing:.03em;
-  }
+  .lang-toggle{ width:auto; padding:0 12px; font-family:var(--font-mono); font-weight:700; font-size:12.5px; letter-spacing:.03em; }
 
   /* ============ GENERIC LAYOUT ============ */
   main{position:relative; z-index:1;}
   section.view{padding:52px 0 88px;}
   .eyebrow{
-    font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.09em;
+    font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.08em;
     font-size:12px; color:var(--accent-ink); font-weight:600; margin-bottom:10px;
     display:flex; align-items:center; gap:8px;
   }
   .eyebrow .dash{width:20px; height:1px; background:var(--accent);}
-  .lede{font-size:18px; color:var(--ink-soft); max-width:62ch;}
+  .lede{font-size:18px; color:var(--ink-soft); max-width:64ch;}
   .col-2{display:grid; grid-template-columns:1.3fr 1fr; gap:40px;}
   .col-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
   @media (max-width:860px){ .col-2{grid-template-columns:1fr;} .col-3{grid-template-columns:1fr;} }
 
-  .card{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:22px 24px; box-shadow:var(--shadow);
-  }
-  .panel{
-    background:var(--surface-2); border:1px dashed var(--line-strong); border-radius:var(--radius);
-    padding:18px 20px;
-  }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; box-shadow:var(--shadow); }
+  .panel{ background:var(--surface-2); border:1px dashed var(--line-strong); border-radius:var(--radius); padding:18px 20px; }
   .divider{height:1px; background:var(--line); border:0; margin:40px 0;}
 
   .btn{
@@ -181,69 +146,55 @@
   .btn:active{transform:translateY(1px);}
   .btn-primary{background:var(--accent); color:#fff;}
   .btn-primary:hover{background:var(--accent-ink);}
+  .btn-teal{background:var(--teal); color:#fff;}
+  .btn-teal:hover{filter:brightness(1.08);}
   .btn-ghost{background:transparent; border-color:var(--line-strong); color:var(--ink);}
   .btn-ghost:hover{background:var(--surface-2);}
-  .btn-gold{background:var(--gold); color:#fff;}
-  .btn-gold:hover{filter:brightness(1.06);}
   .btn-sm{padding:7px 12px; font-size:13px; border-radius:7px;}
-  .btn-danger-ghost{background:transparent; border-color:var(--danger); color:var(--danger);}
   .btn[disabled]{opacity:.5; cursor:not-allowed;}
+  .btn[disabled]:hover{background:var(--accent);}
 
   .badge{
     display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono);
     font-size:11.5px; letter-spacing:.03em; padding:4px 9px; border-radius:99px;
     border:1px solid var(--line-strong); color:var(--ink-soft); text-transform:uppercase;
   }
-  .chip{
-    display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600;
-    padding:4px 11px; border-radius:99px;
-  }
-  .chip-submitted{background:var(--accent-soft); color:var(--accent-ink);}
-  .chip-review{background:var(--warn-soft); color:var(--warn);}
-  .chip-revise{background:var(--danger-soft); color:var(--danger);}
-  .chip-accepted{background:var(--good-soft); color:var(--good);}
 
   /* ============ HOME / HERO ============ */
   .hero{padding:44px 0 20px;}
   .letterhead{
     font-family:var(--font-mono); font-size:11.5px; color:var(--ink-faint);
-    display:flex; flex-wrap:wrap; gap:6px 14px; line-height:1.5; margin-bottom:30px;
-    max-width:920px;
+    display:flex; flex-wrap:wrap; gap:6px 14px; line-height:1.5; margin-bottom:30px; max-width:920px;
   }
-  h1.title{
-    font-size:clamp(34px,6.4vw,72px); line-height:1.06; max-width:none; width:100%;
-    color:var(--accent); margin:6px 0 26px;
-  }
+  h1.title{ font-size:clamp(30px,5.6vw,60px); line-height:1.1; width:100%; color:var(--accent-ink); margin:6px 0 26px; }
   .meta-row{display:flex; flex-wrap:wrap; gap:10px 26px; margin:22px 0 30px; font-size:14.5px;}
   .meta-item{display:flex; align-items:center; gap:8px; color:var(--ink-soft);}
   .meta-item .k{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint);}
   .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:10px;}
 
+  .path-fork{margin:36px 0;}
+  .path-card h3{font-size:19px;}
+  .path-card p{font-size:14.5px; color:var(--ink-soft);}
+
   .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin:44px 0;}
   .stat{background:var(--surface); padding:18px 20px;}
-  .stat .n{font-family:var(--font-display); font-size:28px; font-weight:600; color:var(--accent-ink);}
+  .stat .n{font-family:var(--font-display); font-size:26px; font-weight:600; color:var(--accent-ink); font-variant-numeric:tabular-nums;}
   .stat .l{font-size:12.5px; color:var(--ink-faint); margin-top:2px;}
   @media (max-width:760px){ .stat-grid{grid-template-columns:repeat(2,1fr);} }
 
   .timeline{list-style:none; margin:0; padding:0; border-left:2px solid var(--line); margin-left:6px;}
   .timeline li{position:relative; padding:2px 0 26px 26px;}
-  .timeline li::before{
-    content:''; position:absolute; left:-7px; top:4px; width:12px; height:12px;
-    border-radius:50%; background:var(--surface); border:2px solid var(--accent);
-  }
+  .timeline li::before{ content:''; position:absolute; left:-7px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--accent); }
   .timeline li.done::before{background:var(--good); border-color:var(--good);}
-  .timeline li.now::before{background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 4px var(--gold-soft);}
+  .timeline li.now::before{background:var(--teal); border-color:var(--teal); box-shadow:0 0 0 4px var(--teal-soft);}
   .timeline .tl-date{font-family:var(--font-mono); font-size:12.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em;}
   .timeline .tl-title{font-weight:600; margin:2px 0 2px;}
   .timeline .tl-desc{font-size:14px; color:var(--ink-soft);}
-  .countdown{font-family:var(--font-mono); font-size:12.5px; color:var(--gold); font-weight:600;}
+  .countdown{font-family:var(--font-mono); font-size:12.5px; color:var(--teal-ink); font-weight:600;}
 
   /* ============ ABOUT ============ */
-  .org-list{
-    columns:2 260px; column-gap:28px; font-size:13.5px; color:var(--ink-soft);
-    list-style:none; margin:0; padding:0;
-  }
-  .org-list li{break-inside:avoid; padding:5px 0 5px 16px; position:relative; border-bottom:1px dotted var(--line);}
+  .org-list{ columns:2 260px; column-gap:28px; font-size:13.5px; color:var(--ink-soft); list-style:none; margin:0; padding:0; }
+  .org-list li{ break-inside:avoid; padding:5px 0 5px 16px; position:relative; border-bottom:1px dotted var(--line); }
   .org-list li::before{content:'—'; position:absolute; left:0; color:var(--ink-faint);}
 
   .goal-list{list-style:none; margin:0; padding:0; display:grid; gap:14px;}
@@ -254,118 +205,86 @@
     flex:none; font-weight:600; margin-top:1px;
   }
 
-  .committee-grid{
-    columns:2 300px; column-gap:26px; font-size:13.5px;
-  }
-  .committee-grid .person{break-inside:avoid; padding:8px 0; border-bottom:1px solid var(--line);}
+  .committee-grid{ columns:2 300px; column-gap:26px; font-size:13.5px; }
+  .committee-grid .person{break-inside:avoid; padding:9px 0; border-bottom:1px solid var(--line);}
+  .committee-grid .p-role{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--teal-ink); margin-bottom:2px;}
   .committee-grid .p-name{font-weight:600; color:var(--ink);}
-  .committee-grid .p-role{color:var(--ink-faint); font-size:12.5px;}
-  details.reveal{margin-top:6px;}
-  details.reveal > summary{
-    cursor:pointer; font-weight:600; color:var(--accent); font-size:14px; list-style:none;
-    display:inline-flex; align-items:center; gap:6px;
-  }
-  details.reveal > summary::-webkit-details-marker{display:none;}
-  details.reveal > summary::before{content:'▸'; font-size:11px; transition:transform .15s;}
-  details.reveal[open] > summary::before{transform:rotate(90deg);}
+  .committee-grid .p-aff{color:var(--ink-faint); font-size:12.5px;}
 
   .section-card{border-top:3px solid var(--accent);}
   .section-card .sc-head{display:flex; align-items:baseline; gap:10px; margin-bottom:10px;}
-  .section-card .sc-num{font-family:var(--font-mono); color:var(--accent); font-weight:700; font-size:13px;}
-  .section-card h3{font-size:18px; margin:0;}
-  .section-card ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:14px; display:grid; gap:6px;}
+  .section-card .sc-num{font-family:var(--font-mono); color:var(--accent-ink); font-weight:700; font-size:12.5px;}
+  .section-card h3{font-size:17px; margin:0;}
+  .section-card p{margin:0; color:var(--ink-soft); font-size:14px;}
+  .topics-note{font-size:13.5px; color:var(--ink-faint); margin-top:18px;}
 
   .lang-row{display:flex; gap:10px; margin-top:6px;}
 
-  /* ============ FORMS ============ */
-  form.doc-form{display:grid; gap:18px;}
-  .field-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
-  .field-grid.g3{grid-template-columns:1fr 1fr 1fr;}
-  @media (max-width:700px){ .field-grid, .field-grid.g3{grid-template-columns:1fr;} }
-  .field{display:flex; flex-direction:column; gap:6px;}
-  .field label{font-size:13px; font-weight:600; color:var(--ink-soft);}
-  .field .hint{font-size:12px; color:var(--ink-faint); font-weight:400;}
-  .field input[type=text], .field input[type=email], .field input[type=tel], .field input[type=number], .field select, .field textarea{
-    font-family:var(--font-body); font-size:15px; padding:10px 12px; border-radius:7px;
-    border:1px solid var(--line-strong); background:var(--surface); color:var(--ink);
-    width:100%;
-  }
-  .field textarea{resize:vertical; min-height:80px; font-family:var(--font-body);}
-  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--accent);}
-  .field.required label::after{content:' *'; color:var(--danger);}
-  fieldset{border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; margin:0;}
-  fieldset legend{font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); padding:0 6px;}
-  .radio-row{display:flex; gap:18px; flex-wrap:wrap;}
-  .radio-row label{display:flex; align-items:center; gap:7px; font-size:14.5px; cursor:pointer;}
-
-  .author-row{
-    display:grid; grid-template-columns:1.4fr 1.4fr .8fr .9fr auto; gap:10px; align-items:end;
-    padding:12px; background:var(--surface-2); border-radius:8px; border:1px solid var(--line);
-  }
-  @media (max-width:760px){ .author-row{grid-template-columns:1fr 1fr;} }
-  .author-row .field{gap:4px;}
-  .author-row .field label{font-size:11.5px;}
-  .rm-author{background:transparent; border:1px solid var(--danger); color:var(--danger); border-radius:6px; width:32px; height:32px; cursor:pointer;}
-
+  /* ============ FIELDSETS / CHECKLIST ============ */
+  fieldset{border:none; padding:0; margin:0;}
+  legend{font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); padding:0 0 10px;}
   .checklist{display:grid; gap:10px;}
   .checklist .cl-group{border:1px solid var(--line); border-radius:8px; padding:12px 14px;}
-  .checklist .cl-group h4{font-size:13px; text-transform:uppercase; letter-spacing:.04em; font-family:var(--font-mono); color:var(--ink-faint); margin:0 0 8px; font-weight:600;}
+  .checklist .cl-group h4{font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; font-family:var(--font-mono); color:var(--ink-faint); margin:0 0 8px; font-weight:600;}
   .cl-item{display:flex; align-items:flex-start; gap:9px; padding:5px 0; font-size:14px;}
   .cl-item input{margin-top:3px; flex:none; width:16px; height:16px; accent-color:var(--accent);}
-  .cl-progress{
-    height:6px; border-radius:99px; background:var(--line); overflow:hidden; margin:4px 0 2px;
-  }
+  .cl-progress{height:6px; border-radius:99px; background:var(--line); overflow:hidden; margin:4px 0 2px;}
   .cl-progress > i{display:block; height:100%; background:var(--accent); width:0%; transition:width .2s;}
-
-  .form-actions{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:6px;}
-  .msg{font-size:13.5px; padding:10px 13px; border-radius:8px; display:none;}
-  .msg.show{display:block;}
-  .msg.ok{background:var(--good-soft); color:var(--good);}
-  .msg.err{background:var(--danger-soft); color:var(--danger);}
-
-  .confirm-card{border-left:4px solid var(--good); }
-  .confirm-card .cid{font-family:var(--font-mono); font-size:19px; font-weight:600; color:var(--good); letter-spacing:.02em;}
+  .hint{font-size:12px; color:var(--ink-faint); font-weight:400;}
 
   .info-note{
     display:flex; gap:12px; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
     border-radius:var(--radius); padding:14px 16px; font-size:13.5px; color:var(--ink);
   }
+  .info-note.warn{background:var(--warn-soft); border-color:color-mix(in srgb, var(--warn) 45%, var(--line));}
   .info-note .ico{flex:none; font-family:var(--font-mono); font-weight:700; color:var(--accent-ink);}
+  .info-note.warn .ico{color:var(--warn);}
 
-  /* ============ MY SUBMISSIONS ============ */
-  .track-toolbar{display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:20px;}
+  /* ============ REGISTRATION FORM ============ */
+  .reg-card{border-left:4px solid var(--accent);}
+  .reg-block{border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin-bottom:16px;}
+  .reg-block legend{padding:0 0 12px;}
+  .field-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 16px;}
+  @media (max-width:640px){ .field-grid{grid-template-columns:1fr;} }
+  .field{display:flex; flex-direction:column; gap:5px; margin-bottom:14px;}
+  .field:last-child{margin-bottom:0;}
+  .field label{font-size:13px; font-weight:600; color:var(--ink-soft);}
+  .field.required label::after{content:' *'; color:var(--danger);}
+  .field .hint{margin-top:1px;}
+  .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select, .field textarea{
+    font-family:var(--font-body); font-size:15px; padding:9px 11px; border-radius:7px;
+    border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); width:100%;
+  }
+  .field textarea{resize:vertical; min-height:64px;}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--accent);}
+  .field input:invalid:not(:placeholder-shown){border-color:var(--danger);}
+  .radio-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .radio-row label{display:flex; align-items:center; gap:7px; font-size:14.5px; cursor:pointer; font-weight:400;}
+  .radio-row input{accent-color:var(--accent); width:16px; height:16px;}
+  .consent-row{display:flex; align-items:flex-start; gap:10px; font-size:14px; color:var(--ink-soft);}
+  .consent-row input{margin-top:3px; flex:none; width:17px; height:17px; accent-color:var(--accent);}
+  .form-actions{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:6px;}
+  .msg{font-size:13.5px; padding:10px 13px; border-radius:8px; display:none;}
+  .msg.show{display:block;}
+  .msg.ok{background:var(--good-soft); color:var(--good);}
+  .msg.err{background:var(--danger-soft); color:var(--danger);}
+  .config-notice{margin-bottom:18px;}
+  .confirm-card{border-left:4px solid var(--good);}
+  .confirm-card h3{color:var(--good); font-size:19px;}
+
+  /* ============ GOOGLE FORM EMBEDS (manuscript / revision) ============ */
+  .gform-frame{border:0; border-radius:8px; display:block; width:100%;}
   .empty-state{
-    text-align:center; padding:60px 20px; color:var(--ink-faint); border:1px dashed var(--line-strong);
-    border-radius:var(--radius);
+    text-align:center; padding:36px 20px; color:var(--ink-faint);
+    border:1px dashed var(--line-strong); border-radius:var(--radius);
   }
-  .item-list{display:grid; gap:16px;}
-  .item-card{border-left:4px solid var(--line-strong);}
-  .item-card[data-status="submitted"]{border-left-color:var(--accent);}
-  .item-card[data-status="review"]{border-left-color:var(--warn);}
-  .item-card[data-status="revise"]{border-left-color:var(--danger);}
-  .item-card[data-status="accepted"]{border-left-color:var(--good);}
-  .item-top{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;}
-  .item-title{font-family:var(--font-display); font-weight:600; font-size:17px; margin-bottom:3px;}
-  .item-sub{font-size:12.5px; color:var(--ink-faint); font-family:var(--font-mono);}
-  .item-controls{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
-  .status-select{
-    font-family:var(--font-body); font-size:12.5px; font-weight:600; padding:5px 8px; border-radius:99px;
-    border:1px solid var(--line-strong); background:var(--surface);
-  }
-  .item-body{margin-top:12px; font-size:14px; color:var(--ink-soft); display:grid; gap:4px;}
-  .log{margin-top:14px; border-top:1px solid var(--line); padding-top:12px;}
-  .log h5{margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); font-family:var(--font-mono); font-weight:600;}
-  .log-entry{display:flex; gap:10px; padding:7px 0; border-bottom:1px dotted var(--line); font-size:13.5px;}
-  .log-entry:last-child{border-bottom:none;}
-  .log-entry .le-date{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); flex:none; width:82px; padding-top:2px;}
-  .log-add{display:flex; gap:8px; margin-top:10px;}
-  .log-add input{flex:1; font-family:var(--font-body); font-size:13.5px; padding:8px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink);}
-  .item-foot{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;}
+  .empty-state .es-msg{margin-bottom:6px; color:var(--ink-soft);}
+  .empty-state .es-note{font-size:12px;}
 
   /* ============ CONTACTS ============ */
   .contact-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
   @media (max-width:760px){ .contact-grid{grid-template-columns:1fr;} }
-  .contact-card .role{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-ink); margin-bottom:6px;}
+  .contact-card .role{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--teal-ink); margin-bottom:6px;}
   .contact-card .name{font-weight:700; font-size:15.5px;}
   .contact-card .aff{font-size:13px; color:var(--ink-faint); margin:2px 0 10px;}
   .contact-card .cline{font-size:13.5px; display:flex; gap:8px; align-items:center; margin-top:4px;}
@@ -375,7 +294,52 @@
   footer.site .container{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
 
   @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important; transition:none!important;} }
+  /* ---- HOME: CONFERENCE-HELD BANNER ---- */
+  .done-banner{border:1px solid var(--teal); background:var(--teal-soft); border-radius:12px; padding:18px 22px; margin:18px 0 22px; max-width:860px;}
+  .done-badge{font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--teal-ink); font-weight:600; margin-bottom:6px;}
+  .done-banner p{margin:0 0 14px; font-size:16.5px; line-height:1.55; color:var(--ink);}
+  .done-actions{display:flex; gap:10px; flex-wrap:wrap;}
+
+  /* ---- MATERIALS / GALLERY ---- */
+  .doc-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:22px;}
+  .doc-card{display:flex; flex-direction:column; gap:8px;}
+  .doc-card .doc-kind{font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--teal);}
+  .doc-card h3{font-size:18px; margin:0;}
+  .doc-card p{margin:0; font-size:14px; color:var(--ink-soft);}
+  .doc-card .doc-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;}
+  .doc-card .doc-actions[hidden]{display:none;}
+  .doc-card .doc-actions a{text-decoration:none;}
+  .gallery-group{margin-top:28px;}
+  .gallery-group h3{font-size:17px; margin-bottom:12px;}
+  .gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
+  .gallery figure{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  .gallery button{display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in;}
+  .gallery img{display:block; width:100%; aspect-ratio:16/9; object-fit:cover;}
+  .gallery figcaption{font-size:12.5px; color:var(--ink-soft); padding:8px 10px;}
+  .lightbox{position:fixed; inset:0; background:rgba(8,12,20,.92); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:1000; padding:20px;}
+  .lightbox[hidden]{display:none;}
+  .lightbox img{max-width:96vw; max-height:82vh; border-radius:6px;}
+  .lightbox .lb-cap{color:#e8e6df; font-size:14px; margin-top:12px; text-align:center; max-width:90ch;}
+  .lightbox .lb-btn{position:absolute; background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:50%; width:44px; height:44px; font-size:22px; cursor:pointer;}
+  .lightbox .lb-close{top:16px; right:16px;} .lightbox .lb-prev{left:16px; top:50%;} .lightbox .lb-next{right:16px; top:50%;}
+  .address{max-width:820px;} .address p{margin-bottom:12px;} .address ul{margin:0 0 12px 20px;}
+  .gallery-modal{position:fixed; inset:0; z-index:900; background:var(--bg); display:flex; flex-direction:column;}
+  .gallery-modal[hidden]{display:none;}
+  .gm-head{padding:14px 0; border-bottom:1px solid var(--line);} .gm-row{display:flex; justify-content:space-between; align-items:center; gap:16px;}
+  .gm-head h2{font-size:22px; margin:0;}
+  .gm-body{overflow:auto; flex:1; padding-bottom:30px;}
+  .gallery-group:first-child{margin-top:18px;}
+  @media (max-width:720px){ .doc-grid{grid-template-columns:1fr;} }
+
+
+  /* ---- Сучасна освіта: сумісність ---- */
+  .btn-gold{background:var(--teal); color:#fff; border-color:transparent;}
+  .btn-gold:hover{background:var(--teal-ink);}
+
+  @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important; transition:none!important;} }
 </style>
+</head>
+<body>
 
 <div class="grid-ground" aria-hidden="true"></div>
 
@@ -387,6 +351,7 @@
       <button type="button" data-nav="register"></button>
       <button type="button" data-nav="submit"></button>
       <button type="button" data-nav="status"></button>
+      <button type="button" data-nav="materials"></button>
       <button type="button" data-nav="contacts"></button>
     </nav>
     <div class="head-controls">
@@ -408,6 +373,11 @@
 
       <h1 class="title" id="homeTitle"></h1>
 
+      <div class="done-banner" role="status">
+        <div class="done-badge" id="doneBadge"></div>
+        <p id="doneText"></p>
+      </div>
+
       <p class="lede" id="homeLede"></p>
 
       <div class="meta-row">
@@ -423,7 +393,7 @@
         <button class="btn btn-gold" data-nav="submit" id="ctaSubmit"></button>
         <button class="btn btn-ghost" data-nav="about" id="ctaAbout"></button>
       </div>
-    </div>
+        </div>
 
     <div class="stat-grid">
       <div class="stat"><div class="n">5</div><div class="l" id="statSectionsL"></div></div>
@@ -569,6 +539,57 @@
   </div>
 </section>
 
+<!-- ================= MATERIALS ================= -->
+<section class="view" id="view-materials" hidden>
+  <div class="container">
+    <div class="eyebrow"><span class="dash"></span><span id="matEyebrow"></span></div>
+    <h2 style="font-size:28px;" id="matH2"></h2>
+    <p class="lede" style="font-size:15px;" id="matLede"></p>
+
+    <div class="doc-grid">
+      <div class="card doc-card">
+        <span class="doc-kind" id="progKind"></span>
+        <h3 id="progTitle"></h3>
+        <p id="progDesc"></p>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="docs/Program_Modern_education_2026.pdf" target="_blank" rel="noopener" id="progOpen"></a>
+          <a class="btn btn-ghost" href="docs/Program_Modern_education_2026.pdf" download id="progDl"></a>
+        </div>
+      </div>
+      <div class="card doc-card">
+        <span class="doc-kind" id="collKind"></span>
+        <h3 id="collTitle"></h3>
+        <p id="collDesc"></p>
+        <p id="collApproval" style="font-size:13px;"></p>
+        <div class="doc-actions" id="collActions">
+          <a class="btn btn-gold" href="docs/Collection_Modern_education_2026.pdf" target="_blank" rel="noopener" id="collOpen"></a>
+          <a class="btn btn-ghost" href="docs/Collection_Modern_education_2026.pdf" download id="collDl"></a>
+        </div>
+      </div>
+      <div class="card doc-card">
+        <span class="doc-kind" id="addrKind"></span>
+        <h3 id="addrTitle"></h3>
+        <p id="addrDesc"></p>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="docs/Opening_address_Modern_education_2026.pdf" target="_blank" rel="noopener" id="addrOpen"></a>
+          <a class="btn btn-ghost" href="docs/Opening_address_Modern_education_2026.pdf" download id="addrDl"></a>
+        </div>
+      </div>
+      <div class="card doc-card">
+        <span class="doc-kind" id="photoKind"></span>
+        <h3 id="photoTitle"></h3>
+        <p id="photoDesc"></p>
+        <div class="doc-actions">
+          <button class="btn btn-gold" type="button" id="photoOpen"></button>
+          <button class="btn btn-ghost" type="button" id="photoSlides"></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
 <!-- ================= CONTACTS ================= -->
 <section class="view" id="view-contacts" hidden>
   <div class="container">
@@ -591,6 +612,22 @@
 
 </main>
 
+<div class="gallery-modal" id="galleryModal" hidden role="dialog" aria-modal="true" aria-labelledby="galEyebrow">
+  <div class="gm-head"><div class="container gm-row">
+    <h2 id="galEyebrow"></h2>
+    <button class="btn btn-ghost" type="button" id="gmClose"></button>
+  </div></div>
+  <div class="gm-body"><div class="container" id="galleryWrap"></div></div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+  <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous">‹</button>
+  <img id="lbImg" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+  <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next">›</button>
+</div>
+
 <footer class="site">
   <div class="container">
     <span id="footerLine1"></span>
@@ -609,6 +646,45 @@
     formManuscript: 'https://docs.google.com/forms/d/e/1FAIpQLSdH00Tc3ckDQ4P8_lvLtt6bbGmJCJucjEOC8Ib87jZcBb5vIA/viewform', // Google Форма подання рукопису (з полем для файлу статті)
     formRevision:   'https://docs.google.com/forms/d/e/1FAIpQLSeYwXobv5g7Siktxgz_7pHDTDYRVWL4kTZfeHIyBsyUVXZc9w/viewform' // Google Форма відповіді на зауваження рецензентів
   };
+
+  /* ЗБІРНИК. approved:false — кнопки збірника приховуються, показується
+     напис «буде розміщено після рекомендації вченої ради». */
+  var COLLECTION = {
+    approved: true,
+    approval: {
+      uk: 'Рекомендовано до друку вченою радою Донбаської державної машинобудівної академії (протокол № 4 від 26.11.2026). ISBN 978-617-7893-34-8.',
+      en: 'Recommended for publication by the Academic Council of Donbas State Engineering Academy (Protocol No. 4 of 26.11.2026). ISBN 978-617-7893-34-8.'
+    }
+  };
+
+  /* ФОТО з конференції: assets/photos — повний розмір, assets/thumbs — мініатюри.
+     Щоб додати фото: покладіть файли photo-17.jpg у обидві теки й допишіть рядок нижче. */
+  var PHOTO_GROUPS = [
+    { uk:'13.11.2026 · Пленарне засідання', en:'13.11.2026 · Plenary session', photos:[
+      { f:'photo-01', uk:'Учасники пленарного засідання у ZOOM', en:'Plenary session participants in ZOOM' },
+      { f:'photo-02', uk:'Пленарне засідання: обговорення доповідей', en:'Plenary session: discussion of reports' },
+      { f:'photo-03', uk:'Пленарне засідання: учасники конференції', en:'Plenary session: conference participants' },
+      { f:'photo-04', uk:'Доповідь Zuo P., Shkvar Ye. (Zhejiang Normal University, Китай)', en:'Report by Zuo P., Shkvar Ye. (Zhejiang Normal University, China)' },
+      { f:'photo-05', uk:'Доповідь Zuo P., Shkvar Ye.: результати експериментального дослідження', en:'Report by Zuo P., Shkvar Ye.: experimental results' },
+      { f:'photo-06', uk:'Доповідь Zuo P., Shkvar Ye.: інженерні застосування дослідження', en:'Report by Zuo P., Shkvar Ye.: engineering applications' }
+    ]},
+    { uk:'13–14.11.2026 · Секційні засідання', en:'13–14.11.2026 · Section sessions', photos:[
+      { f:'photo-07', uk:'Доповідь Цимбала Б.М. (Національний університет цивільного захисту України)', en:'Report by B. Tsymbal (National University of Civil Defence of Ukraine)' }
+,
+      { f:'photo-08', uk:'Доповідь Бернас М.В., Гречановської О.В. (ВНТУ)', en:'Report by M. Bernas, O. Hrechanovska (VNTU)' },
+      { f:'photo-09', uk:'Бернас М.В., Гречановська О.В.: «Стара школа vs сучасний підхід»', en:'M. Bernas, O. Hrechanovska: “Old school vs modern approach”' },
+      { f:'photo-10', uk:'Бернас М.В., Гречановська О.В.: розподіл ролей у студентоцентрованому навчанні', en:'M. Bernas, O. Hrechanovska: roles in student-centred learning' },
+      { f:'photo-11', uk:'Доповідь Григоренка Я.С., Дмитрієва Д.О. (ХНТУ)', en:'Report by Ya. Hryhorenko, D. Dmytriiev (KhNTU)' },
+      { f:'photo-12', uk:'Григоренко Я.С., Дмитрієв Д.О.: педагогічна практика в підготовці докторів філософії', en:'Ya. Hryhorenko, D. Dmytriiev: teaching practice in PhD training' },
+      { f:'photo-13', uk:'Доповідь Лісового С.В., Шашка В.О.: співпраця університету та індустрії', en:'Report by S. Lisovyi, V. Shashko: university–industry cooperation' },
+      { f:'photo-14', uk:'Лісовий С.В., Шашко В.О.: нова модель співпраці', en:'S. Lisovyi, V. Shashko: a new cooperation model' },
+      { f:'photo-15', uk:'Доповідь Охрименка С.В. (ТОВ «Новобудова»)', en:'Report by S. Okhrymenko (Novobudova LLC)' },
+      { f:'photo-16', uk:'Охрименко С.В.: персоніфіковане навчання', en:'S. Okhrymenko: personalised learning' }
+    ]}
+  ];
+
+  /* Вступне слово оргкомітету (українською) */
+  var ADDRESS_UK = ["Шановні учасники конференції, колеги, науковці, освітяни!", "Вітаємо учасників XVIII Міжнародної наукової конференції «Сучасна освіта — доступність, якість, визнання», яка об'єднує представників наукової та освітньої спільноти України й зарубіжних країн для обговорення актуальних проблем, стратегічних пріоритетів і перспектив розвитку сучасної освіти.", "Сьогодні освіта перебуває на етапі глибоких трансформацій, зумовлених технологічними, соціальними, економічними та геополітичними змінами. В умовах глобальної цифровізації, поширення штучного інтелекту, розвитку нових комунікаційних середовищ і трансформації ринку праці змінюються не лише зміст і технології навчання, а й сама філософія освітнього процесу. Освіта дедалі більше стає простором формування людського потенціалу, інтелектуальної самостійності, професійної мобільності та здатності суспільства відповідати на виклики майбутнього.", "Особливого значення ці процеси набувають для України, яка в умовах повномасштабної війни змушена одночасно вирішувати завдання збереження освітнього потенціалу, забезпечення безперервності навчання, відновлення наукової інфраструктури та інтеграції у світовий освітній і науковий простір. За таких обставин доступність освіти стає не лише організаційною характеристикою, а й важливою умовою суспільної стійкості, соціальної справедливості та збереження інтелектуального потенціалу країни.", "Водночас доступність сама по собі ще не гарантує ефективності освіти. Визначальним чинником стає її якість, яка охоплює актуальність освітнього змісту, наукову обґрунтованість методів навчання, практичну спрямованість підготовки, академічну доброчесність, розвиток дослідницьких компетентностей і здатність освітніх установ до постійного вдосконалення. Особливо важливим є формування такого освітнього середовища, у якому знання не обмежуються засвоєнням інформації, а перетворюються на здатність аналізувати, досліджувати, створювати нові рішення та відповідально застосовувати їх у професійній діяльності.", "Невід'ємною складовою сучасної освітньої системи стає визнання результатів навчання. Розширення освітньої мобільності, розвиток неформальної та інформальної освіти, цифрових сертифікатів, електронних портфоліо, міжнародних освітніх програм потребують нових підходів до оцінювання компетентностей і підтвердження досягнутих результатів. Визнання має забезпечувати не лише формальне підтвердження здобутих знань, а й реальні можливості їх використання для подальшого навчання, наукової діяльності та професійного розвитку.", "Особливе місце в трансформації освіти посідають цифрові технології та штучний інтелект. Вони відкривають нові можливості для персоналізації навчання, інтелектуальної підтримки викладачів і здобувачів освіти, створення віртуальних лабораторій, розвитку дослідницьких платформ та формування інноваційних освітніх екосистем. Проте технологічний розвиток потребує відповідального управління, дотримання принципів академічної доброчесності, інформаційної безпеки, етичного використання штучного інтелекту та збереження провідної ролі людини в освітньому процесі.", "Важливим завданням залишається формування нового покоління дослідників. Залучення учнівської та студентської молоді до наукової діяльності, створення дослідницьких середовищ, організація наукових гуртків, хакатонів, конкурсів і міждисциплінарних проєктів мають стати невід'ємними елементами сучасної освіти. Наставництво, підтримка перших наукових публікацій та визнання молодіжних дослідницьких досягнень формують основу наступності наукових шкіл і розвитку інтелектуального потенціалу суспільства.", "Саме ці взаємопов'язані проблеми визначають зміст і спрямованість XVIII Міжнародної наукової конференції. Її робота охоплює п'ять основних тематичних напрямів:", "доступ до вищої освіти та наукових ресурсів;", "якість університетського навчання і підготовка до досліджень;", "визнання результатів навчання і досягнень здобувачів освіти;", "управління, фінансування та відповідальне використання технологій в університетах;", "молоді науковці: початок дослідницької діяльності та наставництво.", "Такий тематичний спектр відображає системний характер сучасних освітніх трансформацій і необхідність комплексного підходу до їх дослідження. Адже доступність, якість і визнання не можуть розглядатися ізольовано. Вони утворюють взаємопов'язану систему характеристик освіти, ефективність якої визначається здатністю забезпечувати рівні можливості, високі стандарти навчання, об'єктивне оцінювання результатів і відкритість до інновацій.", "Міжнародний характер конференції створює можливості для обміну науковими ідеями, порівняння освітніх практик різних країн, розвитку міжуніверситетської співпраці та формування нових партнерств між закладами освіти, науковими установами й представниками професійного середовища. Переконані, що саме відкрита наукова комунікація та об'єднання дослідницьких зусиль сприятимуть пошуку ефективних відповідей на актуальні виклики сучасності.", "Організаційний комітет висловлює щиру вдячність усім учасникам, членам міжнародного програмного комітету, науковцям, викладачам і представникам освітніх установ за підтримку конференції, підготовку доповідей та прагнення до розвитку міжнародного науково-освітнього співробітництва.", "Сподіваємося, що представлені у збірнику матеріали, який буде виданий в електронному вигляді, стануть підґрунтям для подальших досліджень, започаткування нових наукових проєктів, розвитку міжінституційної взаємодії та практичного впровадження інноваційних освітніх рішень.", "Бажаємо учасникам конференції плідної наукової роботи, конструктивних дискусій, нових ідей та професійних досягнень!"];
 
   /* ---------------- BILINGUAL DATA ---------------- */
   var ORGS = [
@@ -855,7 +931,12 @@
     uk: {
       pageTitle:'Сучасна освіта 2026',
       navAria:'Розділи сайту',
-      nav:{ home:'Головна', about:'Про конференцію', register:'Реєстрація', submit:'Подання рукопису', status:'Зауваження', contacts:'Контакти' },
+      nav:{ home:'Головна', about:'Про конференцію', register:'Реєстрація', submit:'Подання рукопису', status:'Зауваження', materials:'Матеріали', contacts:'Контакти' },
+      mat:{ doneText:'XVIII Міжнародна наукова конференція «Сучасна освіта — доступність, якість, визнання» відбулася 13–14 листопада 2026 року на платформі ZOOM. На вкладці «Матеріали» розміщено програму роботи, електронний збірник наукових праць і світлини із засідань.', doneBadge:'Конференцію проведено', doneProgram:'Програма роботи', doneCollection:'Збірник наукових праць', donePhotos:'Світлини із засідань',
+        eyebrow:'Підсумки конференції', h2:'Програма, збірник і фото', lede:'XVIII Міжнародна наукова конференція «Сучасна освіта — доступність, якість, визнання» відбулася 13–14 листопада 2026 року на платформі ZOOM. Тут розміщено програму роботи, електронний збірник наукових праць і світлини із засідань.',
+        progKind:'Програма · PDF', progTitle:'Програма роботи конференції', progDesc:'Пленарне засідання, секції 1–2 та заочна секція: 72 доповіді.', open:'Відкрити ↗', dl:'Завантажити',
+        collKind:'Збірник наукових праць · PDF', collTitle:'Збірник наукових праць XVIII Міжнародної наукової конференції', collDesc:'Електронне видання, 377 с. — Краматорськ: ДДМА, 2026. За ред. проф. С. В. Ковалевського та проф. P. Dašić.', collPending:'Збірник буде розміщено після рекомендації до друку вченою радою.',
+        addr:'Вступне слово організаційного комітету', addrKind:'Вступне слово · PDF', addrTitle:'Вступне слово організаційного комітету', addrDesc:'Звернення оргкомітету до учасників XVIII Міжнародної наукової конференції.', photoKind:'Світлини · 16 фото', photoTitle:'Світлини із засідань', photoDesc:'Пленарне та секційні засідання 13–14.11.2026.', photoOpen:'Переглянути ↗', photoSlides:'Слайд-шоу', close:'Закрити ×', pathAEyebrow:'Програма і збірник', pathATitle:'Матеріали конференції', pathAText:'Програма роботи та електронний збірник наукових праць (ISBN 978-617-7893-34-8) — для перегляду й завантаження у PDF.', pathABtn:'До матеріалів →', pathBEyebrow:'Фото', pathBTitle:'Світлини із засідань', pathBText:'Пленарне засідання та робота секцій 13–14 листопада 2026 року на платформі ZOOM.', pathBBtn:'Переглянути фото →', gallery:'Фото з конференції', photoOf:function(i,n){ return 'фото ' + i + ' з ' + n; } },
       themeTitle:'Перемкнути тему',
       langBtn:'EN', langTitle:'Switch to English',
       letterhead:'Вінницький національний технічний університет (Україна)',
@@ -941,7 +1022,12 @@
     en: {
       pageTitle:'Modern Education 2026',
       navAria:'Site sections',
-      nav:{ home:'Home', about:'About', register:'Registration', submit:'Submit Manuscript', status:'Revisions', contacts:'Contacts' },
+      nav:{ home:'Home', about:'About', register:'Registration', submit:'Submit Manuscript', status:'Revisions', materials:'Proceedings', contacts:'Contacts' },
+      mat:{ doneText:'The XVIII International Scientific Conference “Modern Education — Accessibility, Quality, Recognition” was held on 13–14 November 2026 on the ZOOM platform. The program, the electronic collection of scientific papers and photos from the sessions are available on the “Proceedings” tab.', doneBadge:'The conference has been held', doneProgram:'Program', doneCollection:'Collection of papers', donePhotos:'Session photos',
+        eyebrow:'Conference outcomes', h2:'Program, proceedings and photos', lede:'The XVIII International Scientific Conference “Modern Education — Accessibility, Quality, Recognition” was held on 13–14 November 2026 on the ZOOM platform. The program, the electronic collection of scientific papers and photos from the sessions are available here.',
+        progKind:'Program · PDF', progTitle:'Conference program', progDesc:'Plenary session, Sections 1–2 and the correspondence session: 72 papers.', open:'Open ↗', dl:'Download',
+        collKind:'Collection of scientific papers · PDF', collTitle:'Collection of Scientific Papers of the XVIII International Scientific Conference', collDesc:'Electronic edition, 377 p. — Kramatorsk: DSEA, 2026. Edited by Prof. S. V. Kovalevskyy and Prof. P. Dašić.', collPending:'The collection will be posted after it is recommended for publication by the Academic Council.',
+        addr:'Opening address of the Organizing Committee (in Ukrainian)', addrKind:'Opening address · PDF', addrTitle:'Opening address of the Organizing Committee', addrDesc:'Address of the Organizing Committee to the participants (in Ukrainian).', photoKind:'Photos · 16 images', photoTitle:'Session photos', photoDesc:'Plenary and section sessions, 13–14.11.2026.', photoOpen:'View ↗', photoSlides:'Slideshow', close:'Close ×', pathAEyebrow:'Program and proceedings', pathATitle:'Conference materials', pathAText:'The conference program and the electronic collection of scientific papers (ISBN 978-617-7893-34-8), to view or download as PDF.', pathABtn:'Go to materials →', pathBEyebrow:'Photos', pathBTitle:'Photos from the sessions', pathBText:'The plenary session and section meetings held on 13–14 November 2026 on the ZOOM platform.', pathBBtn:'View photos →', gallery:'Conference photos', photoOf:function(i,n){ return 'photo ' + i + ' of ' + n; } },
       themeTitle:'Toggle theme',
       langBtn:'УКР', langTitle:'Перемкнути на українську',
       letterhead:'Vinnytsia National Technical University (Ukraine)',
@@ -1055,7 +1141,7 @@
   var currentLang = LANG_DEFAULT;
 
   /* ---------------- NAV ---------------- */
-  var VIEWS = ['home','about','register','submit','status','contacts'];
+  var VIEWS = ['home','about','register','submit','status','materials','contacts'];
   function showView(name){
     if(VIEWS.indexOf(name) === -1) name = 'home';
     VIEWS.forEach(function(v){
@@ -1070,7 +1156,8 @@
     history.replaceState(null,'','#'+name);
   }
   $all('[data-nav]').forEach(function(b){
-    b.addEventListener('click', function(){ showView(b.getAttribute('data-nav')); });
+    b.addEventListener('click', function(){ showView(b.getAttribute('data-nav'));
+      var t = b.getAttribute('data-scroll'); if(t){ var e = document.getElementById(t); if(e) setTimeout(function(){ e.scrollIntoView({behavior:'smooth', block:'start'}); }, 30); } });
   });
   window.addEventListener('DOMContentLoaded', function(){
     var h = location.hash.replace('#','');
@@ -1109,6 +1196,8 @@
     setText('homeEyebrow', t.homeEyebrow);
     setText('homeTitle', t.homeTitle);
     setText('homeLede', t.homeLede);
+    setText('doneBadge', t.mat.doneBadge); setText('doneText', t.mat.doneText);
+
     setText('metaDatesK', t.metaDatesK); setText('metaDatesV', t.metaDatesV);
     setText('metaVenueK', t.metaVenueK); setText('metaVenueV', t.metaVenueV);
     setText('metaFormatK', t.metaFormatK); setText('metaFormatV', t.metaFormatV);
@@ -1368,7 +1457,60 @@
     renderTimeline();
     renderChecklistLang();
     renderEmbedsLang();
+    renderMaterials();
   }
+  /* ---------------- RENDER: MATERIALS ---------------- */
+  var LB_LIST = [], LB_IDX = 0;
+  function renderMaterials(){
+    var m = I18N[currentLang].mat, L = currentLang;
+    setText('matEyebrow', m.eyebrow); setText('matH2', m.h2); setText('matLede', m.lede);
+    setText('progKind', m.progKind); setText('progTitle', m.progTitle); setText('progDesc', m.progDesc);
+    setText('progOpen', m.open); setText('progDl', m.dl);
+    setText('collKind', m.collKind); setText('collTitle', m.collTitle); setText('collOpen', m.open); setText('collDl', m.dl);
+    var acts = document.getElementById('collActions');
+    if(COLLECTION.approved){ setText('collDesc', m.collDesc); setText('collApproval', COLLECTION.approval[L]); acts.hidden = false; }
+    else { setText('collDesc', m.collPending); setText('collApproval', ''); acts.hidden = true; }
+    setText('addrKind', m.addrKind); setText('addrTitle', m.addrTitle); setText('addrDesc', m.addrDesc);
+    setText('addrOpen', m.open); setText('addrDl', m.dl);
+    setText('photoKind', m.photoKind); setText('photoTitle', m.photoTitle); setText('photoDesc', m.photoDesc);
+    setText('photoOpen', m.photoOpen); setText('photoSlides', m.photoSlides); setText('gmClose', m.close);
+    setText('galEyebrow', m.gallery);
+    var wrap = document.getElementById('galleryWrap'); wrap.innerHTML = '';
+    LB_LIST = [];
+    PHOTO_GROUPS.forEach(function(g){
+      var grid = el('div',{class:'gallery'});
+      g.photos.forEach(function(ph){
+        var idx = LB_LIST.length;
+        LB_LIST.push({src:'assets/photos/'+ph.f+'.jpg', cap:ph[L]});
+        var btn = el('button',{type:'button','aria-label':ph[L]},[el('img',{src:'assets/thumbs/'+ph.f+'.jpg',alt:ph[L],loading:'lazy'})]);
+        btn.addEventListener('click', function(){ openLb(idx); });
+        grid.appendChild(el('figure',null,[btn, el('figcaption',null,[ph[L]])]));
+      });
+      wrap.appendChild(el('div',{class:'gallery-group'},[el('h3',null,[g[L]]), grid]));
+    });
+  }
+  var lb = document.getElementById('lightbox');
+  function showLb(){ var it = LB_LIST[LB_IDX]; var im = document.getElementById('lbImg'); im.src = it.src; im.alt = it.cap;
+    setText('lbCap', it.cap + ' · ' + I18N[currentLang].mat.photoOf(LB_IDX+1, LB_LIST.length)); }
+  function openLb(i){ LB_IDX = i; showLb(); lb.hidden = false; }
+  function closeLb(){ lb.hidden = true; }
+  function stepLb(d){ LB_IDX = (LB_IDX + d + LB_LIST.length) % LB_LIST.length; showLb(); }
+  var gm = document.getElementById('galleryModal');
+  function openGm(){ gm.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('gmClose').focus(); }
+  function closeGm(){ gm.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('photoOpen').addEventListener('click', openGm);
+  document.getElementById('photoSlides').addEventListener('click', function(){ openLb(0); });
+  document.getElementById('gmClose').addEventListener('click', closeGm);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.hidden && !gm.hidden) closeGm(); });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function(){ stepLb(-1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ stepLb(1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(lb.hidden) return;
+    if(e.key === 'Escape') closeLb(); else if(e.key === 'ArrowLeft') stepLb(-1); else if(e.key === 'ArrowRight') stepLb(1);
+  });
+
   langBtnEl.addEventListener('click', function(){
     applyLang(currentLang === 'uk' ? 'en' : 'uk');
   });
@@ -1376,6 +1518,10 @@
   /* ---------------- INIT ---------------- */
   buildEmbeds();
   applyLang(LANG_DEFAULT);
+  document.body.classList.add('ready');
 
 })();
 </script>
+
+</body>
+</html>
