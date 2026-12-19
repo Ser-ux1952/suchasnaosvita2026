@@ -62,6 +62,21 @@
     --shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 30px -16px rgba(0,0,0,.65);
   }
 
+
+  /* ============ CERTIFICATES ============ */
+  .cert-search-card{max-width:640px;}
+  .cert-label{display:block;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);margin-bottom:8px;}
+  .cert-input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);}
+  .cert-input:focus{outline:2px solid var(--accent);outline-offset:1px;}
+  .cert-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));}
+  .cert-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;box-shadow:var(--shadow);}
+  .cert-item .cn{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);min-width:86px;}
+  .cert-item .cw{flex:1;min-width:0;}
+  .cert-item .cnm{font-weight:600;}
+  .cert-item .co{font-size:12.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cert-item .btn{padding:7px 12px;font-size:13px;white-space:nowrap;}
+  .cert-empty{color:var(--ink-soft);padding:12px 2px;}
+
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
@@ -352,6 +367,7 @@
       <button type="button" data-nav="submit"></button>
       <button type="button" data-nav="status"></button>
       <button type="button" data-nav="materials"></button>
+      <button type="button" data-nav="certificates"></button>
       <button type="button" data-nav="contacts"></button>
     </nav>
     <div class="head-controls">
@@ -589,6 +605,25 @@
   </div>
 </section>
 
+
+<!-- ================= CERTIFICATES ================= -->
+<section class="view" id="view-certificates" hidden>
+  <div class="container">
+    <div class="eyebrow"><span class="dash"></span><span id="certEyebrow"></span></div>
+    <h2 style="font-size:28px;" id="certH2"></h2>
+    <p class="lede" style="font-size:15px; margin-bottom:18px;" id="certLede"></p>
+    <div class="info-note" style="margin-bottom:22px;"><span class="ico">i</span><span id="certNote"></span></div>
+    <div class="card cert-search-card">
+      <label for="certSearch" class="cert-label" id="certLabel"></label>
+      <input type="search" id="certSearch" class="cert-input" autocomplete="off">
+      <div class="hint" id="certCount" style="margin-top:8px;"></div>
+    </div>
+    <ul class="cert-list" id="certList"></ul>
+    <div class="doc-actions" style="margin-top:22px;">
+      <a class="btn btn-ghost" href="docs/Certificates_Modern_education_2026_all.pdf" target="_blank" rel="noopener" id="certAll"></a>
+    </div>
+  </div>
+</section>
 
 <!-- ================= CONTACTS ================= -->
 <section class="view" id="view-contacts" hidden>
@@ -931,8 +966,8 @@
     uk: {
       pageTitle:'Сучасна освіта 2026',
       navAria:'Розділи сайту',
-      nav:{ home:'Головна', about:'Про конференцію', register:'Реєстрація', submit:'Подання рукопису', status:'Зауваження', materials:'Матеріали', contacts:'Контакти' },
-      mat:{ doneText:'XVIII Міжнародна наукова конференція «Сучасна освіта — доступність, якість, визнання» відбулася 13–14 листопада 2026 року на платформі ZOOM. На вкладці «Матеріали» розміщено програму роботи, електронний збірник наукових праць і світлини із засідань.', doneBadge:'Конференцію проведено', doneProgram:'Програма роботи', doneCollection:'Збірник наукових праць', donePhotos:'Світлини із засідань',
+      nav:{ home:'Головна', about:'Про конференцію', register:'Реєстрація', submit:'Подання рукопису', status:'Зауваження', materials:'Матеріали', certificates:'Сертифікати', contacts:'Контакти' },
+      mat:{ doneText:'XVIII Міжнародна наукова конференція «Сучасна освіта — доступність, якість, визнання» відбулася 13–14 листопада 2026 року на платформі ZOOM. На вкладці «Матеріали» розміщено програму роботи, електронний збірник наукових праць і світлини із засідань, а на вкладці «Сертифікати» кожен учасник може завантажити свій сертифікат (0,5 кредиту ЄКТС).', doneBadge:'Конференцію проведено', doneProgram:'Програма роботи', doneCollection:'Збірник наукових праць', donePhotos:'Світлини із засідань',
         eyebrow:'Підсумки конференції', h2:'Програма, збірник і фото', lede:'XVIII Міжнародна наукова конференція «Сучасна освіта — доступність, якість, визнання» відбулася 13–14 листопада 2026 року на платформі ZOOM. Тут розміщено програму роботи, електронний збірник наукових праць і світлини із засідань.',
         progKind:'Програма · PDF', progTitle:'Програма роботи конференції', progDesc:'Пленарне засідання, секції 1–2 та заочна секція: 72 доповіді.', open:'Відкрити ↗', dl:'Завантажити',
         collKind:'Збірник наукових праць · PDF', collTitle:'Збірник наукових праць XVIII Міжнародної наукової конференції', collDesc:'Електронне видання, 377 с. — Краматорськ: ДДМА, 2026. За ред. проф. С. В. Ковалевського та проф. P. Dašić.', collPending:'Збірник буде розміщено після рекомендації до друку вченою радою.',
@@ -1022,8 +1057,8 @@
     en: {
       pageTitle:'Modern Education 2026',
       navAria:'Site sections',
-      nav:{ home:'Home', about:'About', register:'Registration', submit:'Submit Manuscript', status:'Revisions', materials:'Proceedings', contacts:'Contacts' },
-      mat:{ doneText:'The XVIII International Scientific Conference “Modern Education — Accessibility, Quality, Recognition” was held on 13–14 November 2026 on the ZOOM platform. The program, the electronic collection of scientific papers and photos from the sessions are available on the “Proceedings” tab.', doneBadge:'The conference has been held', doneProgram:'Program', doneCollection:'Collection of papers', donePhotos:'Session photos',
+      nav:{ home:'Home', about:'About', register:'Registration', submit:'Submit Manuscript', status:'Revisions', materials:'Proceedings', certificates:'Certificates', contacts:'Contacts' },
+      mat:{ doneText:'The XVIII International Scientific Conference “Modern Education — Accessibility, Quality, Recognition” was held on 13–14 November 2026 on the ZOOM platform. The program, the electronic collection of scientific papers and photos from the sessions are available on the “Proceedings” tab; each participant can download a personal certificate (0.5 ECTS credits) on the “Certificates” tab.', doneBadge:'The conference has been held', doneProgram:'Program', doneCollection:'Collection of papers', donePhotos:'Session photos',
         eyebrow:'Conference outcomes', h2:'Program, proceedings and photos', lede:'The XVIII International Scientific Conference “Modern Education — Accessibility, Quality, Recognition” was held on 13–14 November 2026 on the ZOOM platform. The program, the electronic collection of scientific papers and photos from the sessions are available here.',
         progKind:'Program · PDF', progTitle:'Conference program', progDesc:'Plenary session, Sections 1–2 and the correspondence session: 72 papers.', open:'Open ↗', dl:'Download',
         collKind:'Collection of scientific papers · PDF', collTitle:'Collection of Scientific Papers of the XVIII International Scientific Conference', collDesc:'Electronic edition, 377 p. — Kramatorsk: DSEA, 2026. Edited by Prof. S. V. Kovalevskyy and Prof. P. Dašić.', collPending:'The collection will be posted after it is recommended for publication by the Academic Council.',
@@ -1141,7 +1176,7 @@
   var currentLang = LANG_DEFAULT;
 
   /* ---------------- NAV ---------------- */
-  var VIEWS = ['home','about','register','submit','status','materials','contacts'];
+  var VIEWS = ['home','about','register','submit','status','materials','certificates','contacts'];
   function showView(name){
     if(VIEWS.indexOf(name) === -1) name = 'home';
     VIEWS.forEach(function(v){
@@ -1458,7 +1493,49 @@
     renderChecklistLang();
     renderEmbedsLang();
     renderMaterials();
+    renderCerts();
   }
+
+  /* ---------------- RENDER: CERTIFICATES ---------------- */
+  var CERTS = [["СО-2026/001", "Аносов В.Л.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/001_Anosov_VL.pdf", "Anosov"], ["СО-2026/002", "Бабаш А.В.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/002_Babash_AV.pdf", "Babash"], ["СО-2026/003", "Банников О.М.", "НУ «КАІ», м. Київ", "certificates/003_Bannykov_OM.pdf", "Bannykov"], ["СО-2026/004", "Березюк О.В.", "Вінницький національний технічний університет, м. Вінниця", "certificates/004_Bereziuk_OV.pdf", "Bereziuk"], ["СО-2026/005", "Бернас М.В.", "Вінницький національний технічний університет, м. Вінниця", "certificates/005_Bernas_MV.pdf", "Bernas"], ["СО-2026/006", "Бєзгін О.А.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/006_Biezhin_OA.pdf", "Biezhin"], ["СО-2026/007", "Благодир О.О.", "Коломийський індустріально-педагогічний фаховий коледж, м. Коломия", "certificates/007_Blahodyr_OO.pdf", "Blahodyr"], ["СО-2026/008", "Броваренко М.П.", "ВСП «Дружківський фаховий коледж Донбаської державної машинобудівної академії», м. Дружківка", "certificates/008_Brovarenko_MP.pdf", "Brovarenko"], ["СО-2026/009", "Валєєв Р.Г.", "Дніпровський державний університет внутрішніх справ, м. Дніпро", "certificates/009_Valieiev_RH.pdf", "Valieiev"], ["СО-2026/010", "Володченко Ю.М.", "IT-компанія QuartSoft", "certificates/010_Volodchenko_YuM.pdf", "Volodchenko"], ["СО-2026/011", "Гітіс В.Б.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/011_Hitis_VB.pdf", "Hitis"], ["СО-2026/012", "Гречановська О.В.", "Вінницький національний технічний університет, м. Вінниця", "certificates/012_Hrechanovska_OV.pdf", "Hrechanovska"], ["СО-2026/013", "Григоренко Я.С.", "Херсонський національний технічний університет, м. Херсон", "certificates/013_Hryhorenko_YaS.pdf", "Hryhorenko"], ["СО-2026/014", "Гринь О.Г.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/014_Hryn_OH.pdf", "Hryn"], ["СО-2026/015", "Грудкіна Н.С.", "ТОВ «Технічний університет «Метінвест Політехніка»», м. Запоріжжя", "certificates/015_Hrudkina_NS.pdf", "Hrudkina"], ["СО-2026/016", "Дмитрієв Д.О.", "Херсонський національний технічний університет, м. Херсон", "certificates/016_Dmytriiev_DO.pdf", "Dmytriiev"], ["СО-2026/017", "Добряк С.К.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/017_Dobriak_SK.pdf", "Dobriak"], ["СО-2026/018", "Жабінська А.І.", "Донбаська державна машинобудівна академія, м. Краматорськ– Хуст", "certificates/018_Zhabinska_AI.pdf", "Zhabinska"], ["СО-2026/019", "Жаріков С.В.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/019_Zharikov_SV.pdf", "Zharikov"], ["СО-2026/020", "Заєць С.В.", "Державна наукова установа «Інститут модернізації змісту освіти», Центр академічної етики та досконалості в освіті «Етос», м. Київ", "certificates/020_Zaiets_SV.pdf", "Zaiets"], ["СО-2026/021", "Калініченко В.В.", "Донбаська державна машинобудівна академія, м. Краматорськ– Хуст", "certificates/021_Kalinichenko_VV.pdf", "Kalinichenko"], ["СО-2026/022", "Карнаух С.Г.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/022_Karnaukh_SH.pdf", "Karnaukh"], ["СО-2026/023", "Картамишев Д.О.", "Донбаська державна машинобудівна академія, м. Краматорськ– Хуст", "certificates/023_Kartamyshev_DO.pdf", "Kartamyshev"], ["СО-2026/024", "Карупу О.В.", "Національний університет «Київський авіаційний інститут», м. Київ", "certificates/024_Karupu_OV.pdf", "Karupu"], ["СО-2026/025", "Кириченко І.Г.", "Харківський національний автомобільно-дорожній університет, м. Харків", "certificates/025_Kyrychenko_IH.pdf", "Kyrychenko"], ["СО-2026/026", "Кінденко М.І.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/026_Kindenko_MI.pdf", "Kindenko"], ["СО-2026/027", "Клочко О.О.", "Національний технічний університет «Харківський політехнічний інститут», м. Харків", "certificates/027_Klochko_OO.pdf", "Klochko"], ["СО-2026/028", "Ковалевський С.В.", "Вінницький національний технічний університет, м. Вінниця", "certificates/028_Kovalevskyy_SV.pdf", "Kovalevskyy"], ["СО-2026/029", "Косарук О.М.", "Вінницький національний технічний університет, м. Вінниця", "certificates/029_Kosaruk_OM.pdf", "Kosaruk"], ["СО-2026/030", "Кошева Л.В.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/030_Kosheva_LV.pdf", "Kosheva"], ["СО-2026/031", "Кравцова А.Ю.", "ВСП «Краматорський фаховий коледж промисловості, інформаційних технологій та бізнесу ДДМА», м. Краматорськ–Хуст", "certificates/031_Kravtsova_AYu.pdf", "Kravtsova"], ["СО-2026/032", "Кузнєцов Ю.М.", "Національний технічний університет України «Київський політехнічний інститут імені Ігоря Сікорського», м. Київ", "certificates/032_Kuznietsov_YuM.pdf", "Kuznietsov"], ["СО-2026/033", "Кухаренко В.М.", "Харківський національний автомобільно-дорожній університет, м. Харків", "certificates/033_Kukharenko_VM.pdf", "Kukharenko"], ["СО-2026/034", "Кущій Г.М.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/034_Kushchii_HM.pdf", "Kushchii"], ["СО-2026/035", "Леусенко Д.В.", "НТУ, м. Київ", "certificates/035_Leusenko_DV.pdf", "Leusenko"], ["СО-2026/036", "Лисак В.Є.", "ВСП «Дружківський фаховий коледж Донбаської державної машинобудівної академії», м. Дружківка", "certificates/036_Lysak_VYe.pdf", "Lysak"], ["СО-2026/037", "Литвиненко М.Д.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/037_Lytvynenko_MD.pdf", "Lytvynenko"], ["СО-2026/038", "Лісовий С.В.", "АТ «Світло шахтаря», м. Харків", "certificates/038_Lisovyi_SV.pdf", "Lisovyi"], ["СО-2026/039", "Макаренко Н.О.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/039_Makarenko_NO.pdf", "Makarenko"], ["СО-2026/040", "Махник В.І.", "Херсонський національний технічний університет, м. Херсон", "certificates/040_Makhnyk_VI.pdf", "Makhnyk"], ["СО-2026/041", "Мельников О.Ю.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/041_Melnykov_OYu.pdf", "Melnykov"], ["СО-2026/042", "Мельник В.Б.", "НУ «КАІ», м. Київ", "certificates/042_Melnyk_VB.pdf", "Melnyk"], ["СО-2026/043", "Міхєєнко Д.Ю.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/043_Mikhieienko_DYu.pdf", "Mikhieienko"], ["СО-2026/044", "Мудрик В.В.", "Вінницький національний технічний університет, м. Вінниця", "certificates/044_Mudryk_VV.pdf", "Mudryk"], ["СО-2026/045", "Новіков Ф.В.", "Харківський національний економічний університет імені Семена Кузнеця, м. Харків", "certificates/045_Novikov_FV.pdf", "Novikov"], ["СО-2026/046", "Носаль Б.Р.", "ВСП «Дружківський фаховий коледж Донбаської державної машинобудівної академії», м. Дружківка", "certificates/046_Nosal_BR.pdf", "Nosal"], ["СО-2026/047", "Олексюк А.Ю.", "Вінницький національний технічний університет, м. Вінниця", "certificates/047_Oleksiuk_AYu.pdf", "Oleksiuk"], ["СО-2026/048", "Олешко Т.А.", "Національний університет «Київський авіаційний інститут», м. Київ", "certificates/048_Oleshko_TA.pdf", "Oleshko"], ["СО-2026/049", "Онищук С.Г.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/049_Onyshchuk_SH.pdf", "Onyshchuk"], ["СО-2026/050", "Охрименко С.В.", "ТОВ «Новобудова», м. Київ", "certificates/050_Okhrymenko_SV.pdf", "Okhrymenko"], ["СО-2026/051", "Пахненко В.В.", "Національний університет «Київський авіаційний інститут», м. Київ", "certificates/051_Pakhnenko_VV.pdf", "Pakhnenko"], ["СО-2026/052", "Пеек А.В.", "Херсонський національний технічний університет, м. Херсон", "certificates/052_Peek_AV.pdf", "Peek"], ["СО-2026/053", "Подлєсний С.В.", "Донбаська державна машинобудівна академія, м. Краматорськ– Хуст", "certificates/053_Podliesnyi_SV.pdf", "Podliesnyi"], ["СО-2026/054", "Попович М.І.", "Перечинський професійний ліцей, с. Сімер, Закарпатська обл.", "certificates/054_Popovych_MI.pdf", "Popovych"], ["СО-2026/055", "Проц Л.А.", "Ужгородський національний університет, м. Ужгород", "certificates/055_Prots_LA.pdf", "Prots"], ["СО-2026/056", "Рачук В.В.", "Коломийський індустріально-педагогічний фаховий коледж, м. Коломия", "certificates/056_Rachuk_VV.pdf", "Rachuk"], ["СО-2026/057", "Рудченко М.Р.", "Херсонський національний технічний університет, м. Херсон", "certificates/057_Rudchenko_MR.pdf", "Rudchenko"], ["СО-2026/058", "Савчук Н.М.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/058_Savchuk_NM.pdf", "Savchuk"], ["СО-2026/059", "Семак І.В.", "НУ «КАІ», м. Київ", "certificates/059_Semak_IV.pdf", "Semak"], ["СО-2026/060", "Сербін І.С.", "Вінницький національний технічний університет, м. Вінниця", "certificates/060_Serbin_IS.pdf", "Serbin"], ["СО-2026/061", "Слободянюк А.В.", "Вінницький національний технічний університет, м. Вінниця", "certificates/061_Slobodianiuk_AV.pdf", "Slobodianiuk"], ["СО-2026/062", "Стеранко М.С.", "ВСП «Краматорський фаховий коледж промисловості, інформаційних технологій та бізнесу ДДМА», м. Краматорськ–Хуст", "certificates/062_Steranko_MS.pdf", "Steranko"], ["СО-2026/063", "Столяренко О.В.", "Вінницький національний технічний університет, м. Вінниця", "certificates/063_Stoliarenko_OV_VNTU.pdf", "Stoliarenko"], ["СО-2026/064", "Столяренко О.В.", "Вінницький державний педагогічний університет імені Михайла Коцюбинського, м. Вінниця", "certificates/064_Stoliarenko_OV_VDPU.pdf", "Stoliarenko"], ["СО-2026/065", "Суліма В.В.", "ВСП «Дружківський фаховий коледж Донбаської державної машинобудівної академії», м. Дружківка", "certificates/065_Sulima_VV.pdf", "Sulima"], ["СО-2026/066", "Тулупов В.І.", "Краматорський фаховий коледж технологій та дизайну, м. Краматорськ–Черкаси", "certificates/066_Tulupov_VI.pdf", "Tulupov"], ["СО-2026/067", "Федотова О.П.", "ВСП «Дружківський фаховий коледж Донбаської державної машинобудівної академії», м. Дружківка", "certificates/067_Fedotova_OP.pdf", "Fedotova"], ["СО-2026/068", "Хрипко О.С.", "Класичний приватний університет, м. Запоріжжя", "certificates/068_Khrypko_OS.pdf", "Khrypko"], ["СО-2026/069", "Цимбал Б.М.", "Національний університет цивільного захисту України, м. Черкаси", "certificates/069_Tsymbal_BM.pdf", "Tsymbal"], ["СО-2026/070", "Черніков О.В.", "Харківський національний автомобільно-дорожній університет, м. Харків", "certificates/070_Chernikov_OV.pdf", "Chernikov"], ["СО-2026/071", "Шашко В.О.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/071_Shashko_VO.pdf", "Shashko"], ["СО-2026/072", "Шевцов С.О.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/072_Shevtsov_SO.pdf", "Shevtsov"], ["СО-2026/073", "Шевченко Т.С.", "Ірпінський фаховий коледж економіки та права, м. Ірпінь", "certificates/073_Shevchenko_TS.pdf", "Shevchenko"], ["СО-2026/074", "Шиманська С.А.", "Донбаська державна машинобудівна академія, м. Краматорськ–Хуст", "certificates/074_Shymanska_SA.pdf", "Shymanska"], ["СО-2026/075", "Якименко І.М.", "ТОВ «Українські літальні апарати», м. Київ", "certificates/075_Yakymenko_IM.pdf", "Yakymenko"], ["ME-2026/076", "Abhari P.B.", "Donbas State Engineering Academy, Kramatorsk–Ternopil", "certificates/076_Abhari_PB.pdf", "Abhari"], ["ME-2026/077", "Bašić V.", "Danilo Kiš Elementary School, Belgrade, Serbia", "certificates/077_Basic_V.pdf", "Basic"], ["ME-2026/078", "Čolić V.", "Academy of Vocational Studies Šumadija, Trstenik Department, Trstenik, Serbia", "certificates/078_Colic_V.pdf", "Colic"], ["ME-2026/079", "Dario P.", "The BioRobotics Institute, Scuola Superiore Sant’Anna, Pisa, Italy", "certificates/079_Dario_P.pdf", "Dario"], ["ME-2026/080", "Dašić P.", "Engineering Academy of Serbia (IAS), Belgrade, Serbia", "certificates/080_Dasic_P.pdf", "Dasic"], ["ME-2026/081", "Dick Bursztyn M.", "University of Rzeszów, Poland", "certificates/081_Dick_Bursztyn_M.pdf", "Dick"], ["ME-2026/082", "Đorđević V.", "Technical College of Vocational Studies Novi Sad, Serbia", "certificates/082_Djordjevic_V.pdf", "Djordjevic"], ["ME-2026/083", "Dräger J.", "University of Hamburg; Centre for Higher Education – CHE, Germany", "certificates/083_Drager_J.pdf", "Drager"], ["ME-2026/084", "Dymertsov D.O.", "Simon Kuznets Kharkiv National University of Economics, Kharkiv", "certificates/084_Dymertsov_DO.pdf", "Dymertsov"], ["ME-2026/085", "Frisoli A.", "Scuola Superiore Sant’Anna, Pisa, Italy", "certificates/085_Frisoli_A.pdf", "Frisoli"], ["ME-2026/086", "Jevremović V.", "Academy of Vocational Studies Šumadija, Trstenik Department, Trstenik, Serbia", "certificates/086_Jevremovic_V.pdf", "Jevremovic"], ["ME-2026/087", "Kaczorowska-Spychalska D.", "University of Łódź, Poland", "certificates/087_Kaczorowska-Spychalska_D.pdf", "Kaczorowska-Spychalska"], ["ME-2026/088", "Kalve I.", "Rīga Stradiņš University, Latvia", "certificates/088_Kalve_I.pdf", "Kalve"], ["ME-2026/089", "Kovačević J.", "Radoje Dakić Mechanical School, Belgrade, Serbia", "certificates/089_Kovacevic_J.pdf", "Kovacevic"], ["ME-2026/090", "Manjenčić D.", "Academy of Professional Studies Kruševac, Serbia", "certificates/090_Manjencic_D.pdf", "Manjencic"], ["ME-2026/091", "Mester G.", "University of Szeged, Szeged, Hungary", "certificates/091_Mester_G.pdf", "Mester"], ["ME-2026/092", "Milosavljević Z.", "Academy of Professional Studies Kruševac, Serbia", "certificates/092_Milosavljevic_Z.pdf", "Milosavljevic"], ["ME-2026/093", "Petrović Z.", "Academy of Vocational Studies Šumadija, Trstenik Department, Trstenik, Serbia", "certificates/093_Petrovic_Z.pdf", "Petrovic"], ["ME-2026/094", "Piontkevych O.V.", "Vinnytsia National Technical University, Vinnytsia", "certificates/094_Piontkevych_OV.pdf", "Piontkevych"], ["ME-2026/095", "Pravdić P.", "Academy of Professional Studies Kruševac, Serbia", "certificates/095_Pravdic_P.pdf", "Pravdic"], ["ME-2026/096", "Shkvar Ye.", "Zhejiang Normal University, College of Engineering, Key Laboratory of Urban Rail Transit Intelligent Operation and Maintenance Technology & Equipment of Zhejiang Province, Jinhua, P.R. China", "certificates/096_Shkvar_Ye.pdf", "Shkvar"], ["ME-2026/097", "Zuo P.", "Zhejiang Normal University, College of Engineering, Key Laboratory of Urban Rail Transit Intelligent Operation and Maintenance Technology & Equipment of Zhejiang Province, Jinhua, P.R. China", "certificates/097_Zuo_P.pdf", "Zuo"]];
+  var CERT_T = {
+    uk:{ eyebrow:'Сертифікати учасників', h2:'Сертифікати учасників конференції',
+      lede:'Сертифікат засвідчує участь у роботі XVIII Міжнародної наукової конференції «Сучасна освіта — доступність, якість, визнання» обсягом 15 годин (0,5 кредиту ЄКТС). Українські учасники отримують сертифікат українською мовою, іноземні — англійською.',
+      note:'Знайдіть своє прізвище в списку та натисніть «Завантажити». Сертифікат виписано одному учасникові з переліком усіх його доповідей. Якщо ви не знайшли себе або помітили неточність, напишіть до оргкомітету (див. вкладку «Контакти»).',
+      label:'Пошук за прізвищем', ph:'Почніть вводити прізвище, напр. Коваленко або Kovalenko',
+      count:function(n,t){ return n===t ? ('Усього сертифікатів: '+t) : ('Знайдено: '+n+' з '+t); },
+      empty:'Нічого не знайдено. Спробуйте ввести перші літери прізвища.', dl:'Завантажити', all:'Усі сертифікати одним файлом (PDF)' },
+    en:{ eyebrow:'Participant certificates', h2:'Certificates of participation',
+      lede:'The certificate confirms participation in the XVIII International Scientific Conference “Modern Education — Accessibility, Quality, Recognition” with a workload of 15 hours (0.5 ECTS credits). Ukrainian participants receive certificates in Ukrainian, international participants in English.',
+      note:'Find your surname in the list and click “Download”. Each participant has one certificate listing all of their papers. If you cannot find your name or notice an error, please contact the Organizing Committee (see the “Contacts” tab).',
+      label:'Search by surname', ph:'Start typing a surname, e.g. Mester',
+      count:function(n,t){ return n===t ? ('Certificates in total: '+t) : ('Found: '+n+' of '+t); },
+      empty:'Nothing found. Try typing the first letters of the surname.', dl:'Download', all:'All certificates in one file (PDF)' }
+  };
+  function certNorm(x){ return (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'ʼ`]/g,'').replace(/đ/g,'dj').replace(/ł/g,'l'); }
+  function renderCertList(){
+    var t = CERT_T[currentLang], q = certNorm(document.getElementById('certSearch').value.trim());
+    var list = document.getElementById('certList'); list.innerHTML = '';
+    var shown = CERTS.filter(function(c){ return !q || certNorm(c[1]).indexOf(q) !== -1 || certNorm(c[4]).indexOf(q) !== -1 || certNorm(c[0]).indexOf(q) !== -1; });
+    shown.forEach(function(c){
+      var a = el('a',{class:'btn btn-primary', href:c[3], download:'', target:'_blank', rel:'noopener'},[t.dl+' ↓']);
+      list.appendChild(el('li',{class:'cert-item'},[
+        el('span',{class:'cn'},[c[0]]),
+        el('div',{class:'cw'},[el('div',{class:'cnm'},[c[1]]), el('div',{class:'co', title:c[2]},[c[2]])]),
+        a ]));
+    });
+    if(!shown.length) list.appendChild(el('li',{class:'cert-empty'},[t.empty]));
+    setText('certCount', t.count(shown.length, CERTS.length));
+  }
+  function renderCerts(){
+    var t = CERT_T[currentLang];
+    setText('certEyebrow', t.eyebrow); setText('certH2', t.h2); setText('certLede', t.lede); setText('certNote', t.note);
+    setText('certLabel', t.label); setText('certAll', t.all);
+    document.getElementById('certSearch').setAttribute('placeholder', t.ph);
+    renderCertList();
+  }
+  document.getElementById('certSearch').addEventListener('input', renderCertList);
+
   /* ---------------- RENDER: MATERIALS ---------------- */
   var LB_LIST = [], LB_IDX = 0;
   function renderMaterials(){
