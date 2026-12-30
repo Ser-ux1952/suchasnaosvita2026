@@ -363,9 +363,9 @@
     <nav class="tabs" id="mainNav" aria-label="Розділи сайту">
       <button type="button" data-nav="home"></button>
       <button type="button" data-nav="about"></button>
-      <button type="button" data-nav="register"></button>
-      <button type="button" data-nav="submit"></button>
-      <button type="button" data-nav="status"></button>
+      <button type="button" data-nav="register" data-open-only></button>
+      <button type="button" data-nav="submit" data-open-only></button>
+      <button type="button" data-nav="status" data-open-only></button>
       <button type="button" data-nav="materials"></button>
       <button type="button" data-nav="certificates"></button>
       <button type="button" data-nav="contacts"></button>
@@ -405,8 +405,8 @@
       </div>
 
       <div class="cta-row">
-        <button class="btn btn-primary" data-nav="register" id="ctaRegister"></button>
-        <button class="btn btn-gold" data-nav="submit" id="ctaSubmit"></button>
+        <button class="btn btn-primary" data-nav="register" id="ctaRegister" data-open-only></button>
+        <button class="btn btn-gold" data-nav="submit" id="ctaSubmit" data-open-only></button>
         <button class="btn btn-ghost" data-nav="about" id="ctaAbout"></button>
       </div>
         </div>
@@ -423,7 +423,17 @@
         <div class="eyebrow"><span class="dash"></span><span id="keyDatesEyebrow"></span></div>
         <ul class="timeline" id="timelineList"></ul>
       </div>
-      <div>
+      <div data-closed-only hidden>
+        <div class="eyebrow"><span class="dash"></span><span id="resEyebrow"></span></div>
+        <div class="card">
+          <p id="resText"></p>
+          <div class="cta-row">
+            <button class="btn btn-primary" data-nav="materials" id="resMaterials"></button>
+            <button class="btn btn-gold" data-nav="certificates" id="resCerts"></button>
+          </div>
+        </div>
+      </div>
+      <div data-open-only>
         <div class="eyebrow"><span class="dash"></span><span id="howEyebrow"></span></div>
         <div class="card" style="margin-bottom:14px;">
           <p style="margin-bottom:8px;" id="step1"></p>
@@ -437,6 +447,18 @@
 </section>
 
 <!-- ================= ABOUT ================= -->
+<section class="view" id="view-closed" hidden>
+  <div class="container">
+    <div class="eyebrow"><span class="dash"></span><span id="closedEyebrow"></span></div>
+    <h2 style="font-size:27px;" id="closedH2"></h2>
+    <p class="lede" style="font-size:15px;" id="closedText"></p>
+    <div class="cta-row">
+      <button class="btn btn-primary" data-nav="materials" id="closedMaterials"></button>
+      <button class="btn btn-gold" data-nav="certificates" id="closedCerts"></button>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="view-about" hidden>
   <div class="container">
     <div class="eyebrow"><span class="dash"></span><span id="aboutEyebrow"></span></div>
@@ -1171,6 +1193,56 @@
   var REF_DATES = { DEADLINE:DEADLINE, CONF_START:CONF_START };
   var NOW = new Date();
 
+  /* ---------------- КОНФЕРЕНЦІЮ ЗАВЕРШЕНО (додано 30.12.2026) ----------------
+     true  — кнопки й вкладки «Реєстрація», «Подання рукопису», «Зауваження» приховано;
+     false — портал знову працює в режимі прийому заявок (форми не видалено). */
+  var CONFERENCE_CLOSED = true;
+  var CLOSED_VIEWS = ['register','submit','status'];
+  var CLOSED_TEXT = {
+    uk:{
+      homeLede:'Щорічна конференція присвячена завданням і пріоритетним напрямам розвитку освіти в Україні та світі, узагальненню досвіду забезпечення якості й розширення академічної мобільності, а також інтеграції шкільної, фахової передвищої та вищої освіти у світовий освітній простір.',
+      metaFormatV:'онлайн (ZOOM)', statDeadlineL:'сторінок у збірнику',
+      resEyebrow:'Підсумки',
+      resText:'На порталі розміщено збірник наукових праць (377 с., ISBN 978-617-7893-34-8), програму, вступне слово, світлини із засідань і сертифікати учасників.',
+      materials:'Матеріали', certs:'Сертифікати',
+      closedEyebrow:'Конференцію завершено',
+      closedH2:'Реєстрацію та подання рукописів закрито',
+      closedText:'Конференція відбулася 13–14 листопада 2026 року. Реєстрацію, подання та доопрацювання рукописів завершено. Збірник наукових праць, програму й світлини розміщено на вкладці «Матеріали», сертифікати учасників — на вкладці «Сертифікати».'
+    },
+    en:{
+      homeLede:'This annual conference is devoted to the challenges and priority directions of education development in Ukraine and worldwide, to sharing experience in quality assurance and expanding academic mobility, and to integrating school, vocational pre-higher, and higher education into the global educational space.',
+      metaFormatV:'online (ZOOM)', statDeadlineL:'pages in the proceedings',
+      resEyebrow:'Outcomes',
+      resText:'The portal offers the collection of scientific papers (377 pages, ISBN 978-617-7893-34-8), the program, the opening address, session photos, and certificates of participation.',
+      materials:'Proceedings', certs:'Certificates',
+      closedEyebrow:'The conference is over',
+      closedH2:'Registration and manuscript submission are closed',
+      closedText:'The conference was held on 13–14 November 2026. Registration, manuscript submission, and revisions are complete. The collection of papers, program, and photos are on the “Proceedings” tab; certificates of participation are on the “Certificates” tab.'
+    }
+  };
+  if(CONFERENCE_CLOSED){
+    REF_DATES.APPROVED = new Date(2026,10,26);
+    TL_DATA = [
+      { uk:{ date:'до 30.10.2026', title:'Подання рукописів', desc:'Приймання рукописів завершено.' },
+        en:{ date:'until 30.10.2026', title:'Manuscript submission', desc:'Submission is closed.' }, refKey:'DEADLINE' },
+      { uk:{ date:'13–14.11.2026', title:'Проведення конференції', desc:'Онлайн на платформі ZOOM.' },
+        en:{ date:'13–14.11.2026', title:'Conference', desc:'Online via ZOOM.' }, refKey:'CONF_START' },
+      { uk:{ date:'26.11.2026', title:'Збірник рекомендовано до друку', desc:'Протокол № 4 вченої ради ДДМА. Збірник — на вкладці «Матеріали».' },
+        en:{ date:'26.11.2026', title:'Proceedings approved for publication', desc:'Protocol No. 4 of the DSEA Academic Council. The collection is on the “Proceedings” tab.' }, refKey:'APPROVED' }
+    ];
+    ['uk','en'].forEach(function(l){
+      ['homeLede','metaFormatV','statDeadlineL'].forEach(function(k){ I18N[l][k] = CLOSED_TEXT[l][k]; });
+    });
+  }
+  function renderClosed(){
+    $all('[data-open-only]').forEach(function(e){ e.hidden = CONFERENCE_CLOSED; });
+    $all('[data-closed-only]').forEach(function(e){ e.hidden = !CONFERENCE_CLOSED; });
+    var c = CLOSED_TEXT[currentLang];
+    ['resEyebrow','resText','closedEyebrow','closedH2','closedText'].forEach(function(k){ setText(k, c[k]); });
+    setText('resMaterials', c.materials); setText('closedMaterials', c.materials);
+    setText('resCerts', c.certs); setText('closedCerts', c.certs);
+  }
+
   /* ---------------- LANGUAGE STATE ---------------- */
   var LANG_DEFAULT = 'uk';
   var currentLang = LANG_DEFAULT;
@@ -1179,9 +1251,10 @@
   var VIEWS = ['home','about','register','submit','status','materials','certificates','contacts'];
   function showView(name){
     if(VIEWS.indexOf(name) === -1) name = 'home';
-    VIEWS.forEach(function(v){
+    var shown = (CONFERENCE_CLOSED && CLOSED_VIEWS.indexOf(name) !== -1) ? 'closed' : name;
+    VIEWS.concat('closed').forEach(function(v){
       var sec = document.getElementById('view-'+v);
-      if(sec) sec.hidden = (v !== name);
+      if(sec) sec.hidden = (v !== shown);
     });
     $all('nav.tabs button').forEach(function(b){
       if(b.getAttribute('data-nav') === name) b.setAttribute('aria-current','page');
@@ -1213,6 +1286,7 @@
 
   /* ---------------- RENDER: STATIC TEXT (language-dependent) ---------------- */
   function renderStaticText(){
+    renderClosed();
     var t = I18N[currentLang];
     document.getElementById('pageTitle').textContent = t.pageTitle;
     document.title = t.pageTitle;
@@ -1382,7 +1456,7 @@
     });
 
     var daysToDeadline = daysBetween(NOW, DEADLINE);
-    document.getElementById('statDeadlineDays').textContent = daysToDeadline > 0 ? daysToDeadline : '0';
+    document.getElementById('statDeadlineDays').textContent = CONFERENCE_CLOSED ? '377' : (daysToDeadline > 0 ? daysToDeadline : '0');
 
     var deadlineNote = document.getElementById('deadlineNote');
     var t = I18N[currentLang];
